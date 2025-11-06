@@ -1,17 +1,30 @@
 package agluzhin;
 
-//TIP Чтобы <b>запустить</b> код, нажмите <shortcut actionId="Run"/> или
-// нажмите на значок <icon src="AllIcons.Actions.Execute"/> в поле.
+import java.util.Scanner;
+import agluzhin.services.YandexWeatherService;
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Нажмите <shortcut actionId="ShowIntentionActions"/>, когда курсор находится на выделенном тексте
-        // чтобы увидеть, как OpenIDE предлагает это исправить.
-        System.out.printf("Hello and welcome!");
+        Scanner sc = new Scanner(System.in);
+        YandexWeatherService yandexWS = new YandexWeatherService();
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Нажмите <shortcut actionId="Debug"/>, чтобы начать отладку вашего кода. Мы установили одну <icon src="AllIcons.Debugger.Db_set_breakpoint"/> точку останова
-            // для вас, но вы всегда можете добавить больше, нажав <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        label:
+        while(true) {
+            try {
+                System.out.println("Выберете действие:\n1 - получить погоду по координатам;\n2 - выйти из сервиса.\n");
+                var userChoice = Integer.parseInt(sc.next());
+                switch (userChoice) {
+                    case 1:
+                        //TODO: реализовать логику обработки пользовательского ввода и отправки запроса к API.
+                        break;
+                    case 2:
+                        break label;
+                    default:
+                        System.out.printf("Ошибка: неизвестная команда \"%s\".\n", userChoice);
+                }
+            } catch (NumberFormatException ex) {
+                System.out.println("\nОшибка: использован неверный формат команды.\n");
+            }
         }
     }
 }
