@@ -21,7 +21,7 @@ public final class Config {
             PROPERTIES.load(fr);
             fr.close();
         } catch (IOException ex) {
-            System.out.printf("Ошибка: %s.", ex.getMessage());
+            System.err.printf("Ошибка: %s.", ex.getMessage());
         }
     }
 
